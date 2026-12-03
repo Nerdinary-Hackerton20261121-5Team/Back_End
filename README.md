@@ -12,6 +12,16 @@
 | 서버 상태와 배포된 커밋 | https://cmc-11th.bemelon.me/api/health |
 | 프론트엔드 | [Frontend](https://github.com/Nerdinary-Hackerton20261121-5Team/Frontend) |
 
+## 시스템 구조
+
+```mermaid
+flowchart LR
+  Client["Pocus Frontend / WebView APK<br/>온디바이스 집중 판정 · Heartbeat"] -->|REST · X-Participant-Token| API["NestJS 12 API Server<br/>세션 · 시간 집계 · 보드 동기화"]
+  API --> DB["MySQL 8.4 · TypeORM<br/>세션 · 참가자 · 조각 상태"]
+  API --> Media["S3 호환 스토리지<br/>imgproxy 리사이즈 · sharp 퍼즐 분할"]
+  CI["GitHub Actions -> Argo CD (k3s)"] -.->|자동 배포| API
+```
+
 ## 기술 스택
 
 | 구분 | 사용 기술 |
